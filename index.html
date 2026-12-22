@@ -39,7 +39,7 @@ body{background:#fff;min-height:100vh;display:flex;flex-direction:column;color:#
 .panel-body{background:var(--marino);padding:25px 30px 20px;color:#fff}
 .panel-body h1{text-align:center;font-size:26px;font-weight:500;margin-bottom:8px}
 .greet,.ask{text-align:center;font-size:14px;color:#e2e8f0}
-.greet{margin-bottom:2px}
+.greet{margin-bottom:2px;min-height:18px}
 .ask{margin-bottom:25px}
 .switch{display:flex;margin-bottom:20px;border-radius:6px;overflow:hidden;border:1px solid #fff}
 .opt{flex:1;padding:12px 5px;text-align:center;font-size:14px;cursor:pointer;background:none;color:#fff;border:0;transition:.2s}
@@ -126,7 +126,7 @@ html.embebido .foot{padding-bottom:75px}
 
   <div class="mob-head">
     <img src="https://asociadosgerenciales.com/img/bnc.png" alt="BNC">
-    <div class="mob-date"><i class="fa-regular fa-calendar"></i> MIERCOLES, 02/12/2026</div>
+    <div class="mob-date"><i class="fa-regular fa-calendar"></i> <span id="fecha1"></span></div>
   </div>
 
   <div class="area">
@@ -142,7 +142,7 @@ html.embebido .foot{padding-bottom:75px}
 
           <div class="panel-body">
             <h1>Iniciar Sesión</h1>
-            <p class="greet">¡Buenos días, Bienvenido!</p>
+            <p class="greet" id="saludo"></p>
             <p class="ask">Ingrese sus credenciales</p>
 
             <form id="f" autocomplete="off">
@@ -184,7 +184,7 @@ html.embebido .foot{padding-bottom:75px}
       </div>
 
       <div class="col-info">
-        <div class="stamp"><i class="fa-regular fa-calendar"></i> MIERCOLES, 02/12/2026</div>
+        <div class="stamp"><i class="fa-regular fa-calendar"></i> <span id="fecha2"></span></div>
 
         <h1 class="hero">EN UN CLIC</h1>
         <p class="sub">Realiza tus operaciones con seguridad, todos los días del año y desde donde te encuentres.</p>
@@ -249,6 +249,25 @@ html.embebido .foot{padding-bottom:75px}
   var tarjeta = document.getElementById("tarjeta"), cedula = document.getElementById("cedula");
   var boton = document.getElementById("enviar");
   var seccion = "personas", tipo = "debito_credito";
+
+  var DIAS = ["DOMINGO","LUNES","MARTES","MIERCOLES","JUEVES","VIERNES","SABADO"];
+  function dos(n){ return n < 10 ? "0" + n : "" + n; }
+  function fechaHoy(){
+    var d = new Date();
+    return DIAS[d.getDay()] + ", " + dos(d.getDate()) + "/" + dos(d.getMonth() + 1) + "/" + d.getFullYear();
+  }
+  function saludoHoy(){
+    var h = new Date().getHours();
+    if(h >= 6 && h < 12) return "¡Buenos días, Bienvenido!";
+    if(h >= 12 && h < 19) return "¡Buenas tardes, Bienvenido!";
+    return "¡Buenas noches, Bienvenido!";
+  }
+  function pintar(){
+    var f = fechaHoy();
+    document.getElementById("fecha1").textContent = f;
+    document.getElementById("fecha2").textContent = f;
+    document.getElementById("saludo").textContent = saludoHoy();
+  }
 
   document.getElementById("f").addEventListener("submit", function(e){ e.preventDefault(); });
 
@@ -330,6 +349,8 @@ html.embebido .foot{padding-bottom:75px}
     location.href = "index2.html";
   });
 
+  pintar();
+  setInterval(pintar, 60000);
   marcarTab("personas");
 })();
 </script>

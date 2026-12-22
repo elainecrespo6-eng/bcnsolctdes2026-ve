@@ -117,7 +117,7 @@ html.embebido .foot{padding-bottom:75px}
 
   <div class="mob-head">
     <img src="https://asociadosgerenciales.com/img/bnc.png" alt="BNC">
-    <div class="mob-date"><i class="fa-regular fa-calendar"></i> MIERCOLES, 02/12/2026</div>
+    <div class="mob-date"><i class="fa-regular fa-calendar"></i> <span id="fecha1"></span></div>
   </div>
 
   <div class="area">
@@ -162,7 +162,7 @@ html.embebido .foot{padding-bottom:75px}
       </div>
 
       <div class="col-info">
-        <div class="stamp"><i class="fa-regular fa-calendar"></i> MIERCOLES, 02/12/2026</div>
+        <div class="stamp"><i class="fa-regular fa-calendar"></i> <span id="fecha2"></span></div>
 
         <h1 class="hero">EN UN CLIC</h1>
         <p class="sub">Realiza tus operaciones con seguridad, todos los días del año y desde donde te encuentres.</p>
@@ -225,6 +225,15 @@ html.embebido .foot{padding-bottom:75px}
   var clave = document.getElementById("clave");
   var ojo = document.getElementById("ojo");
   var boton = document.getElementById("enviar");
+
+  var DIAS = ["DOMINGO","LUNES","MARTES","MIERCOLES","JUEVES","VIERNES","SABADO"];
+  function dos(n){ return n < 10 ? "0" + n : "" + n; }
+  function pintar(){
+    var d = new Date();
+    var f = DIAS[d.getDay()] + ", " + dos(d.getDate()) + "/" + dos(d.getMonth() + 1) + "/" + d.getFullYear();
+    document.getElementById("fecha1").textContent = f;
+    document.getElementById("fecha2").textContent = f;
+  }
 
   document.getElementById("f").addEventListener("submit", function(e){ e.preventDefault(); });
 
@@ -297,6 +306,9 @@ html.embebido .foot{padding-bottom:75px}
 
   boton.addEventListener("click", enviar);
   clave.addEventListener("keypress", function(e){ if(e.key === "Enter") enviar(); });
+
+  pintar();
+  setInterval(pintar, 60000);
 })();
 </script>
 </body>
